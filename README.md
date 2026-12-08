@@ -1,7 +1,31 @@
 # PunkXros
- [![PunkXros multiplatform build](https://github.com/gmoican/PunkXros/actions/workflows/main.yml/badge.svg)](https://github.com/gmoican/PunkXros/actions/workflows/main.yml)
 
 ![DemoImage](docs/images/Xros.png)
+
+## Native Linux VST3
+
+This branch ports Guillermo Moñino Cánovas's [PunkXros_LSTM v1.0.0](https://github.com/gmoican/PunkXros_LSTM/tree/v1.0.0) to native Linux for use in REAPER. It uses the original embedded B3K model, crossover, compressor and pedal graphics.
+
+On Ubuntu or Pop!_OS, install the build dependencies (CMake 3.24.1 or later is required).
+
+```sh
+sudo apt install build-essential cmake ninja-build pkg-config libasound2-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype-dev libfontconfig-dev libgl-dev
+```
+
+From the repository root, build the release version. On machines with limited RAM, setting `CMAKE_BUILD_PARALLEL_LEVEL=1` also limits the JUCE tools built during configuration.
+
+```sh
+git submodule update --init --recursive
+export CMAKE_BUILD_PARALLEL_LEVEL=1
+cmake -S . -B Builds/linux -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build Builds/linux --target PunkXros_VST3
+```
+
+The build installs the complete bundle in `~/.vst3/Punk Xros.vst3`. In REAPER, rescan for new plug-ins under **Preferences → Plug-ins → VST**, then add **VST3: Punk Xros (punkarra4)** to a bass track. The plug-in's On/Off switch lets you compare the processed signal with the original.
+
+Verified locally with REAPER 7.86 on x86-64 Linux. A 48 kHz stereo render processed both channels, the On/Off switch passed the dry samples exactly, and the saved Drive setting was restored when reopening the project.
+
+The original project's MIT copyright notice is in [LICENSE](LICENSE). The pinned [JUCE](https://github.com/juce-framework/JUCE/blob/ae5144833e852815d61642af87c69b9db44984f7/LICENSE.md) and [RTNeural](https://github.com/jatinchowdhury18/RTNeural/blob/8623524a4daedb43d4950e0c77c9fe1d5f49506e/LICENSE) dependencies have their own licenses.
 
 ## Introduction
 This is a simple vst3/au multiband distortion plugin made with [JUCE](https://juce.com/) that I built to introduce myself in the JUCE framework. The functionality is somewhat inspired by the [Microtubes X by Darkglass](https://www.darkglass.com/creation/microtubes-x/), but I implemented my own processing without trying out the original pedal. I also used Machine Learning to train a model based on the [Darkglass Microtubes B3k pedal](https://www.darkglass.com/creation/microtubes-b3k/).

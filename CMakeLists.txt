@@ -51,7 +51,10 @@ set(BUNDLE_ID "com.punkarra4.PunkXros")
 
 # Set the plugin formats you want built
 # Valid choices: AAX Unity VST VST3 AU AUv3 Standalone
-set(FORMATS AU VST3)
+set(FORMATS VST3)
+if (APPLE)
+    list(APPEND FORMATS AU)
+endif ()
 
 # For simplicity, the name of the CMake project is also the name of the target
 project(${PROJECT_NAME} VERSION ${CURRENT_VERSION})
@@ -82,6 +85,10 @@ endif ()
 add_subdirectory(JUCE)
 
 # Add any other modules you want modules here, before the juce_add_plugin call
+# The pinned RTNeural uses a CMake 3.5 policy baseline.
+if (CMAKE_VERSION VERSION_GREATER_EQUAL 4.0 AND NOT DEFINED CMAKE_POLICY_VERSION_MINIMUM)
+    set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+endif ()
 add_subdirectory(modules/RTNeural)
 
 # See `docs/CMake API.md` in the JUCE repo for all config options

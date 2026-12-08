@@ -314,19 +314,15 @@ juce::AudioProcessorEditor* PunkXrosProcessor::createEditor()
 //==============================================================================
 void PunkXrosProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
-    // You should use this method to store your parameters in the memory block.
-    // You could do that either as raw data, or use the XML or ValueTree classes
-    // as intermediaries to make it easy to save and load complex data.
-    
-    juce::ignoreUnused(destData);
+    if (auto xml = state.copyState().createXml())
+        copyXmlToBinary(*xml, destData);
 }
 
 void PunkXrosProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
-    // You should use this method to restore your parameters from this memory block,
-    // whose contents will have been created by the getStateInformation() call.
-    
-    juce::ignoreUnused(data, sizeInBytes);
+    if (auto xml = getXmlFromBinary(data, sizeInBytes))
+        if (xml->hasTagName(state.state.getType().toString()))
+            state.replaceState(juce::ValueTree::fromXml(*xml));
 }
 
 //==============================================================================
