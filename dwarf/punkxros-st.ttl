@@ -4,8 +4,8 @@
 @prefix units: <http://lv2plug.in/ns/extensions/units#> .
 @prefix mod: <http://moddevices.com/ns/mod#> .
 <urn:punkxros:lv2:b3k-stereo> a lv2:Plugin, lv2:DistortionPlugin ;
-    doap:name "Punk Xros-ST" ; mod:brand "punkarra4" ; mod:label "Punk Xros-ST" ;
-    lv2:minorVersion 0 ; lv2:microVersion 1 ;
+    doap:name "Octo Xros-ST" ; mod:brand "punkarra4" ; mod:label "Octo Xros-ST" ;
+    lv2:minorVersion 0 ; lv2:microVersion 4 ;
     pg:mainInput <urn:punkxros:lv2:stereo-in> ; pg:mainOutput <urn:punkxros:lv2:stereo-out> ;
     lv2:port [ a lv2:AudioPort, lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "Input L" ; pg:group <urn:punkxros:lv2:stereo-in> ; lv2:designation pg:left ],
     [ a lv2:AudioPort, lv2:OutputPort ; lv2:index 1 ; lv2:symbol "out_l" ; lv2:name "Output L" ; pg:group <urn:punkxros:lv2:stereo-out> ; lv2:designation pg:left ],
@@ -17,6 +17,9 @@
     [ a lv2:ControlPort, lv2:InputPort ; lv2:index 7 ; lv2:symbol "highpass" ; lv2:name "High Pass" ; lv2:minimum 100 ; lv2:maximum 1000 ; lv2:default 550 ; units:unit units:hz ],
     [ a lv2:ControlPort, lv2:InputPort ; lv2:index 8 ; lv2:symbol "enabled" ; lv2:name "On/Off" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 1 ; lv2:designation lv2:enabled ; lv2:portProperty lv2:toggled ] ,
     [ a lv2:AudioPort, lv2:InputPort ; lv2:index 9 ; lv2:symbol "in_r" ; lv2:name "Input R" ; pg:group <urn:punkxros:lv2:stereo-in> ; lv2:designation pg:right ],
-    [ a lv2:AudioPort, lv2:OutputPort ; lv2:index 10 ; lv2:symbol "out_r" ; lv2:name "Output R" ; pg:group <urn:punkxros:lv2:stereo-out> ; lv2:designation pg:right ] .
+    [ a lv2:AudioPort, lv2:OutputPort ; lv2:index 10 ; lv2:symbol "out_r" ; lv2:name "Output R" ; pg:group <urn:punkxros:lv2:stereo-out> ; lv2:designation pg:right ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 11 ; lv2:symbol "squash" ; lv2:name "Squash" ; lv2:minimum 0 ; lv2:maximum 100 ; lv2:default 0 ; units:unit units:pc ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 12 ; lv2:symbol "peak" ; lv2:name "Peak" ; lv2:minimum 0 ; lv2:maximum 100 ; lv2:default 50 ; units:unit units:pc ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 13 ; lv2:symbol "makeup" ; lv2:name "Makeup" ; lv2:minimum -36 ; lv2:maximum 36 ; lv2:default 0 ; units:unit units:db ] .
 <urn:punkxros:lv2:stereo-in> a pg:StereoGroup, pg:InputGroup ; lv2:symbol "stereo_in" .
 <urn:punkxros:lv2:stereo-out> a pg:StereoGroup, pg:OutputGroup ; lv2:symbol "stereo_out" .

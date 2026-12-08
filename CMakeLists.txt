@@ -39,7 +39,9 @@ set(PROJECT_NAME "PunkXros")
 
 # Change me!
 # JUCE's PRODUCT_NAME is what DAWs will display
+# Keep existing bundle filenames so hosts can reopen saved sessions.
 set(PRODUCT_NAME "Punk Xros")
+set(plugin_display_name "Octo Xros")
 
 # Change me!
 # Used for the MacOS bundle name and Installers
@@ -54,6 +56,7 @@ set(plugin_code X182)
 if (PUNKXROS_STEREO)
     set(PROJECT_NAME PunkXrosST)
     set(PRODUCT_NAME "Punk Xros-ST")
+    set(plugin_display_name "Octo Xros-ST")
     set(BUNDLE_ID com.punkarra4.PunkXrosST)
     set(plugin_code X1ST)
 endif ()
@@ -123,6 +126,7 @@ juce_add_plugin("${PROJECT_NAME}"
     # This is how it's listed in the DAW
     # This can be different from PROJECT_NAME and can have spaces!
     # You might want to use v${MAJOR_VERSION} here once you go to v2...
+    PLUGIN_NAME "${plugin_display_name}"
     PRODUCT_NAME "${PRODUCT_NAME}")
 
 # This lets us use our code in both the JUCE targets and our Test target
@@ -205,7 +209,7 @@ target_compile_definitions(SharedCode
     VERSION="${CURRENT_VERSION}"
 
     # JucePlugin_Name is for some reason doesn't use the nicer PRODUCT_NAME
-    PRODUCT_NAME_WITHOUT_VERSION="${PRODUCT_NAME}"
+    PRODUCT_NAME_WITHOUT_VERSION="${plugin_display_name}"
     PUNKXROS_STEREO=$<BOOL:${PUNKXROS_STEREO}>
 )
 
@@ -239,6 +243,7 @@ if ((DEFINED ENV{CI}))
     # the first call truncates, the rest append
     file(WRITE  "${env_file}" "PROJECT_NAME=${PROJECT_NAME}\n")
     file(APPEND "${env_file}" "PRODUCT_NAME=${PRODUCT_NAME}\n")
+    file(APPEND "${env_file}" "PLUGIN_DISPLAY_NAME=${plugin_display_name}\n")
     file(APPEND "${env_file}" "VERSION=${CURRENT_VERSION}\n")
     file(APPEND "${env_file}" "BUNDLE_ID=${BUNDLE_ID}\n")
     file(APPEND "${env_file}" "COMPANY_NAME=${COMPANY_NAME}\n")

@@ -1,12 +1,22 @@
-# PunkXros
+# Octo Xros
 
-![DemoImage](docs/images/Xros.png)
+![Octo Xros pedal](docs/images/OctoXros-screen.png)
 
-## Punk Xros-ST
+Octo Xros is the Linux and MOD edition of Punk Xros with the optional Squash (Tight) low-band compressor. It uses the existing plugin IDs and bundle filenames so saved sessions can load the renamed effect.
 
-Punk Xros-ST is a stereo edition of the B3K bass effect for Linux VST3, MOD Desktop and MOD Dwarf. It installs alongside Punk Xros. Both channels share the controls. Each channel has its own drive model and low-band compressor sidechain, so a peak on the left reduces gain only on the left.
+## Octo Xros-ST
+
+Octo Xros-ST is a stereo edition of the B3K bass effect for Linux VST3, MOD Desktop and MOD Dwarf. It installs alongside Octo Xros. Both channels share the controls. Each channel has its own drive model and low-band compressor sidechain, so a peak on the left reduces gain only on the left.
 
 For MOD Desktop and Dwarf builds, see the [LV2 installation guide](dwarf/README.md). For release notes, see the [changelog](CHANGELOG.md).
+
+## Peak, Squash and Makeup
+
+Drive sets the B3K high-band distortion. Peak controls the low-band peak compressor (4:1, 30 ms attack, 40 ms release). At 0% Peak passes the low band through. Increasing Peak lowers its threshold from 0 to −48 dBFS. The active Peak stage blends 90% compressed and 10% dry low band. Squash follows Peak with Tight-style RMS compression, from bypass at 0% to −36 dBFS and 12:1 at 100%. Makeup applies a manual −36 to +36 dB trim after both stages. Stereo channels have independent detectors.
+
+Mix blends the two processed bands. From 0 to 50% the low band stays at unity while the high band rises linearly from silence to unity. From 50 to 100% the high band stays at unity while the low band fades to silence. Mids and Output Level follow the sum.
+
+[OctoBASS reference algorithm](https://github.com/gianni-cappelletti/October-Production-Co/blob/c895d4ca4d3e055f4da1533d599fae2bd8dee066/libs/octobass-core/src/VCACompressor.cpp)
 
 ## Native Linux VST3
 
@@ -27,9 +37,9 @@ cmake -S . -B Builds/linux -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build Builds/linux --target PunkXros_VST3
 ```
 
-The build installs the complete bundle in `~/.vst3/Punk Xros.vst3`. In REAPER, rescan for new plug-ins under **Preferences → Plug-ins → VST**, then add **VST3: Punk Xros (punkarra4)** to a bass track. The plug-in's On/Off switch lets you compare the processed signal with the original.
+The build installs the complete bundle in `~/.vst3/Punk Xros.vst3`. In REAPER, rescan for new plug-ins under **Preferences → Plug-ins → VST**, then add **VST3: Octo Xros (punkarra4)** to a bass track. The plug-in's On/Off switch lets you compare the processed signal with the original.
 
-To install **Punk Xros-ST** alongside the original, build the stereo-only edition in its own directory. It has a distinct VST3 class ID and uses the original stereo processing with shared controls and independent channel histories.
+To install **Octo Xros-ST** alongside the original, build the stereo-only edition in its own directory. It has a distinct VST3 class ID and uses the original stereo processing with shared controls and independent channel histories.
 
 ```sh
 cmake -S . -B Builds/linux-st -G Ninja -DCMAKE_BUILD_TYPE=Release -DPUNKXROS_STEREO=ON

@@ -26,14 +26,15 @@ rt=modules/RTNeural
     -IJUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2 \
     dwarf/plugin.cpp source/RTNeuralLSTM.cpp -o "$bundle/punkxros.so"
 for file in manifest modgui; do
-    sed -e "s/b3k-mono/b3k-$edition/g" -e "s/\"Punk Xros\"/\"Punk Xros$suffix\"/g" \
+    sed -e "s/b3k-mono/b3k-$edition/g" -e "s/\"Octo Xros\"/\"Octo Xros$suffix\"/g" \
         "dwarf/$file.ttl" > "$bundle/$file.ttl"
 done
 cp "$metadata" "$bundle/punkxros.ttl"
 cp assets/models/b3k_model.json LICENSE "$bundle/"
 cp -r dwarf/modgui/. "$bundle/modgui/"
 cp assets/gui/{background,lightOff}.png "$bundle/modgui/"
-cp docs/images/Xros.png "$bundle/modgui/screenshot.png"
+cp "docs/images/OctoXros$suffix-screen.png" "$bundle/modgui/screenshot.png"
+cp "docs/images/OctoXros$suffix-thumb.png" "$bundle/modgui/thumbnail.png"
 cp "$rt/LICENSE" "$bundle/LICENSE-RTNeural"
 cp -r dwarf/licenses "$bundle/"
-tar -C "$dest" -czf "$dest/$name-$target.lv2.tar.gz" "$name.lv2"
+tar -C "$dest" -czf "$dest/OctoXros$suffix-$target.lv2.tar.gz" "$name.lv2"

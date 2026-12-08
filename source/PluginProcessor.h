@@ -3,6 +3,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_dsp/juce_dsp.h>
 #include "RTNeuralLSTM.h"
+#include "TightSquash.h"
 
 #if (MSVC)
 #include "ipps.h"
@@ -82,7 +83,7 @@ private:
     using Mixer = juce::dsp::DryWetMixer<float>;
     
     //=================== INPUT PROCESSING ========================================
-    float driveGain = DEFAULT_DRIVE, compGain, compensationGain;
+    float driveGain = DEFAULT_DRIVE;
     
     //================= DISTORTION PROCESSING =====================================
     FilterBand xrosHPFilter;
@@ -93,6 +94,7 @@ private:
     //================ COMPRESSION PROCESSING =====================================
     FilterBand xrosLPFilter;
     
+    TightSquash squash[2];
     Comp compressor;
     Mixer mixer;
     

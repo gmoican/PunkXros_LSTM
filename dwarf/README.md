@@ -1,8 +1,8 @@
-# Punk Xros for MOD Dwarf
+# Octo Xros for MOD Dwarf
 
 This mono LV2 port uses the v1.0.0 B3K weights and the same RTNeural inference code as the desktop plugin. The high band feeds the drive model and the low band feeds a 4:1 compressor. Both bands feed the 500 Hz mids EQ and output level. Mono keeps the bass pedal to one LSTM instance. Use the pedalboard bypass switch for a dry comparison.
 
-The MOD pedalboard shows the original pedal artwork with six interactive knobs. Drive, Level, Mix, Mids, Low Pass and High Pass are also LV2 controls available for hardware assignments. Low Pass sets the compressor band's cutoff. High Pass sets the distortion band's cutoff.
+The pedal has nine assignable controls. Drive sets the B3K distortion on the high band. Peak and Squash set the two serial low-band compressors, and Makeup adjusts their combined output. Low Pass and High Pass set the respective band cutoffs. Mix blends the bands before Mids and Level.
 
 ## Rebuild on x86-64 Linux
 
@@ -13,11 +13,11 @@ git submodule update --init --recursive
 CXX=/path/to/toolchain/bin/aarch64-linux-g++ ./dwarf/build.sh
 ```
 
-The output is `Builds/dwarf/PunkXros-Dwarf.lv2.tar.gz`. The plugin loads its bundled JSON weights during instantiation. The audio callback uses fixed storage and the bundle provides its own knob artwork.
+The output is `Builds/dwarf/OctoXros-Dwarf.lv2.tar.gz`. The plugin loads its bundled JSON weights during instantiation. The audio callback uses fixed storage and the bundle provides its own knob artwork.
 
 ## Stereo edition for Dwarf and MOD Desktop
 
-**Punk Xros-ST** has two audio inputs and outputs, a separate B3K model, filters and compressor envelope for each channel, and one shared set of controls. Connect the upper jacks for left and the lower jacks for right. Its LV2 URI is `urn:punkxros:lv2:b3k-stereo`.
+**Octo Xros-ST** has two audio inputs and outputs, a separate B3K model, filters and compressor envelope for each channel, and one shared set of controls. Connect the upper jacks for left and the lower jacks for right. Its LV2 URI is `urn:punkxros:lv2:b3k-stereo`.
 
 ```sh
 CXX=/path/to/toolchain/bin/aarch64-linux-g++ ./dwarf/build.sh Builds/dwarf stereo dwarf
@@ -26,17 +26,17 @@ mkdir -p "$HOME/Documents/MOD Desktop/lv2"
 cp -R Builds/mod-desktop/PunkXros-ST.lv2 "$HOME/Documents/MOD Desktop/lv2/"
 ```
 
-The Dwarf installer below also accepts `Builds/dwarf/PunkXros-ST-Dwarf.lv2.tar.gz`. Reopen MOD Desktop after installing the native bundle.
+The Dwarf installer below also accepts `Builds/dwarf/OctoXros-ST-Dwarf.lv2.tar.gz`. Reopen MOD Desktop after installing the native bundle.
 
 ## Install on a connected Dwarf
 
 From the repository root, with the Dwarf reachable at its default USB address, run the MOD SDK installer request and check its response.
 
 ```sh
-base64 -w0 Builds/dwarf/PunkXros-Dwarf.lv2.tar.gz | curl --fail-with-body --show-error -F 'package=@-' http://192.168.51.1/sdk/install
+base64 -w0 Builds/dwarf/OctoXros-Dwarf.lv2.tar.gz | curl --fail-with-body --show-error -F 'package=@-' http://192.168.51.1/sdk/install
 ```
 
-Open the Dwarf pedalboard, refresh the plugin list and search for **Punk Xros**. Connect a bass input to the pedal and route its output to your amp or monitoring chain.
+Open the Dwarf pedalboard, refresh the plugin list and search for **Octo Xros**. Connect a bass input to the pedal and route its output to your amp or monitoring chain.
 
 ## Verification
 

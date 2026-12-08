@@ -1,4 +1,4 @@
-.punkxros{{{cns}}} { position: relative; width: 180px; height: 320px; background: url(/resources/background.png{{{ns}}}) center / 100% 100% no-repeat; }
+.punkxros{{{cns}}} { position: relative; width: 180px; height: 368px; background: #303030 url(/resources/background.png{{{ns}}}) top center / 180px 320px no-repeat; }
 .punkxros{{{cns}}} .mod-drag-handle { position: absolute; inset: 0; }
 .punkxros{{{cns}}} .mod-knob-image { position: absolute; z-index: 25; background-repeat: no-repeat; }
 .punkxros{{{cns}}} .mod-footswitch { position: absolute; z-index: 25; left: 65px; top: 240px; width: 50px; height: 50px; cursor: pointer; }
@@ -12,3 +12,10 @@
 .punkxros{{{cns}}} .px-mids { left: 113px; top: 91px; width: 44px; height: 44px; background-image: url(/resources/knobs-44.png{{{ns}}}); }
 .punkxros{{{cns}}} .px-lowpass { left: 24px; top: 158px; width: 22px; height: 22px; background-image: url(/resources/knobs-22.png{{{ns}}}); }
 .punkxros{{{cns}}} .px-highpass { left: 133px; top: 158px; width: 22px; height: 22px; background-image: url(/resources/knobs-22.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-peak { left: 19px; top: 321px; width: 22px; height: 22px; background-image: url(/resources/knobs-22.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-peak-label { position: absolute; top: 345px; left: 5px; width: 50px; text-align: center; color: white; font: 11px sans-serif; pointer-events: none; }
+.punkxros{{{cns}}} .px-squash { left: 79px; top: 321px; width: 22px; height: 22px; background-image: url(/resources/knobs-22.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-squash-label { position: absolute; top: 345px; left: 65px; width: 50px; text-align: center; color: white; font: 11px sans-serif; pointer-events: none; }
+.punkxros{{{cns}}} .px-makeup { left: 139px; top: 321px; width: 22px; height: 22px; background-image: url(/resources/knobs-22.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-makeup-label { position: absolute; top: 345px; left: 125px; width: 50px; text-align: center; color: white; font: 11px sans-serif; pointer-events: none; }
+.punkxros{{{cns}}} .px-name { position: absolute; left: 8px; top: 199px; width: 164px; height: 28px; border-radius: 4px; background: #303030; color: #f5e4d7; text-align: center; font: 22px/28px sans-serif; pointer-events: none; }
