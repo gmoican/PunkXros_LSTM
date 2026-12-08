@@ -1,0 +1,14 @@
+.punkxros{{{cns}}} { position: relative; width: 180px; height: 320px; background: url(/resources/background.png{{{ns}}}) center / 100% 100% no-repeat; }
+.punkxros{{{cns}}} .mod-drag-handle { position: absolute; inset: 0; }
+.punkxros{{{cns}}} .mod-knob-image { position: absolute; z-index: 25; background-repeat: no-repeat; }
+.punkxros{{{cns}}} .mod-footswitch { position: absolute; z-index: 25; left: 65px; top: 240px; width: 50px; height: 50px; cursor: pointer; }
+.punkxros{{{cns}}} .mod-light { position: absolute; left: 75.5px; top: 163.5px; width: 29px; height: 29px; pointer-events: none; background: transparent; }
+.punkxros{{{cns}}} .mod-light.on { background-image: none; }
+.punkxros{{{cns}}} .mod-light.off { background: url(/resources/lightOff.png{{{ns}}}) center / contain no-repeat; }
+.punkxros{{{cns}}} .mod-pedal-input, .punkxros{{{cns}}} .mod-pedal-output { top: 110px; }
+.punkxros{{{cns}}} .px-drive { left: 24px; top: 23px; width: 44px; height: 44px; background-image: url(/resources/knobs-44.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-level { left: 113px; top: 23px; width: 44px; height: 44px; background-image: url(/resources/knobs-44.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-mix { left: 24px; top: 91px; width: 44px; height: 44px; background-image: url(/resources/knobs-44.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-mids { left: 113px; top: 91px; width: 44px; height: 44px; background-image: url(/resources/knobs-44.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-lowpass { left: 24px; top: 158px; width: 22px; height: 22px; background-image: url(/resources/knobs-22.png{{{ns}}}); }
+.punkxros{{{cns}}} .px-highpass { left: 133px; top: 158px; width: 22px; height: 22px; background-image: url(/resources/knobs-22.png{{{ns}}}); }

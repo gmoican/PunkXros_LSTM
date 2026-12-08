@@ -2,6 +2,10 @@
 
 ![DemoImage](docs/images/Xros.png)
 
+## MOD Dwarf
+
+The [Dwarf LV2 build and installation guide](dwarf/README.md) covers the mono bass pedal and its MOD pedalboard interface.
+
 ## Native Linux VST3
 
 This branch ports Guillermo Moñino Cánovas's [PunkXros_LSTM v1.0.0](https://github.com/gmoican/PunkXros_LSTM/tree/v1.0.0) to native Linux for use in REAPER. It uses the original embedded B3K model, crossover, compressor and pedal graphics.
