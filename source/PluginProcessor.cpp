@@ -216,6 +216,10 @@ bool PunkXrosProcessor::isBusesLayoutSupported (const BusesLayout& layouts) cons
     juce::ignoreUnused (layouts);
     return true;
   #else
+   #if PUNKXROS_STEREO
+    return layouts.getMainInputChannelSet() == juce::AudioChannelSet::stereo()
+        && layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
+   #else
     // This is the place where you check if the layout is supported.
     // In this template code we only support mono or stereo.
     // Some plugin hosts, such as certain GarageBand versions, will only
@@ -231,6 +235,7 @@ bool PunkXrosProcessor::isBusesLayoutSupported (const BusesLayout& layouts) cons
    #endif
 
     return true;
+   #endif
   #endif
 }
 #endif

@@ -2,9 +2,11 @@
 
 ![DemoImage](docs/images/Xros.png)
 
-## MOD Dwarf
+## Punk Xros-ST
 
-The [Dwarf LV2 build and installation guide](dwarf/README.md) covers the mono bass pedal and its MOD pedalboard interface.
+Punk Xros-ST is a stereo edition of the B3K bass effect for Linux VST3, MOD Desktop and MOD Dwarf. It installs alongside Punk Xros. Both channels share the controls. Each channel has its own drive model and low-band compressor sidechain, so a peak on the left reduces gain only on the left.
+
+For MOD Desktop and Dwarf builds, see the [LV2 installation guide](dwarf/README.md). For release notes, see the [changelog](CHANGELOG.md).
 
 ## Native Linux VST3
 
@@ -26,6 +28,13 @@ cmake --build Builds/linux --target PunkXros_VST3
 ```
 
 The build installs the complete bundle in `~/.vst3/Punk Xros.vst3`. In REAPER, rescan for new plug-ins under **Preferences → Plug-ins → VST**, then add **VST3: Punk Xros (punkarra4)** to a bass track. The plug-in's On/Off switch lets you compare the processed signal with the original.
+
+To install **Punk Xros-ST** alongside the original, build the stereo-only edition in its own directory. It has a distinct VST3 class ID and uses the original stereo processing with shared controls and independent channel histories.
+
+```sh
+cmake -S . -B Builds/linux-st -G Ninja -DCMAKE_BUILD_TYPE=Release -DPUNKXROS_STEREO=ON
+cmake --build Builds/linux-st --target PunkXrosST_VST3
+```
 
 Verified locally with REAPER 7.86 on x86-64 Linux. A 48 kHz stereo render processed both channels, the On/Off switch passed the dry samples exactly, and the saved Drive setting was restored when reopening the project.
 

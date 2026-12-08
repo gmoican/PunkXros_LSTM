@@ -15,6 +15,19 @@ CXX=/path/to/toolchain/bin/aarch64-linux-g++ ./dwarf/build.sh
 
 The output is `Builds/dwarf/PunkXros-Dwarf.lv2.tar.gz`. The plugin loads its bundled JSON weights during instantiation. The audio callback uses fixed storage and the bundle provides its own knob artwork.
 
+## Stereo edition for Dwarf and MOD Desktop
+
+**Punk Xros-ST** has two audio inputs and outputs, a separate B3K model, filters and compressor envelope for each channel, and one shared set of controls. Connect the upper jacks for left and the lower jacks for right. Its LV2 URI is `urn:punkxros:lv2:b3k-stereo`.
+
+```sh
+CXX=/path/to/toolchain/bin/aarch64-linux-g++ ./dwarf/build.sh Builds/dwarf stereo dwarf
+./dwarf/build.sh Builds/mod-desktop stereo desktop
+mkdir -p "$HOME/Documents/MOD Desktop/lv2"
+cp -R Builds/mod-desktop/PunkXros-ST.lv2 "$HOME/Documents/MOD Desktop/lv2/"
+```
+
+The Dwarf installer below also accepts `Builds/dwarf/PunkXros-ST-Dwarf.lv2.tar.gz`. Reopen MOD Desktop after installing the native bundle.
+
 ## Install on a connected Dwarf
 
 From the repository root, with the Dwarf reachable at its default USB address, run the MOD SDK installer request and check its response.

@@ -49,6 +49,15 @@ set(COMPANY_NAME "punkarra4")
 # Used for the MacOS bundle identifier (and signing)
 set(BUNDLE_ID "com.punkarra4.PunkXros")
 
+option(PUNKXROS_STEREO "Build the separately identifiable stereo-only edition" OFF)
+set(plugin_code X182)
+if (PUNKXROS_STEREO)
+    set(PROJECT_NAME PunkXrosST)
+    set(PRODUCT_NAME "Punk Xros-ST")
+    set(BUNDLE_ID com.punkarra4.PunkXrosST)
+    set(plugin_code X1ST)
+endif ()
+
 # Set the plugin formats you want built
 # Valid choices: AAX Unity VST VST3 AU AUv3 Standalone
 set(FORMATS VST3)
@@ -107,7 +116,7 @@ juce_add_plugin("${PROJECT_NAME}"
     # Change me!
     # A unique four-character plugin id
     # Note: this must have at least one upper-case character
-    PLUGIN_CODE X182
+    PLUGIN_CODE ${plugin_code}
     FORMATS "${FORMATS}"
 
     # The name of your final executable
@@ -196,7 +205,8 @@ target_compile_definitions(SharedCode
     VERSION="${CURRENT_VERSION}"
 
     # JucePlugin_Name is for some reason doesn't use the nicer PRODUCT_NAME
-    PRODUCT_NAME_WITHOUT_VERSION="Punk Xros"
+    PRODUCT_NAME_WITHOUT_VERSION="${PRODUCT_NAME}"
+    PUNKXROS_STEREO=$<BOOL:${PUNKXROS_STEREO}>
 )
 
 #

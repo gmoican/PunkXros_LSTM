@@ -96,29 +96,85 @@ struct Pedal {
     }
 };
 
+struct Instance {
+    explicit Instance(double rate) : left(rate)
+#if PUNKXROS_STEREO
+        , right(rate)
+#endif
+    {}
+    Pedal left;
+#if PUNKXROS_STEREO
+    Pedal right;
+#endif
+};
+
 LV2_Handle instantiate(const LV2_Descriptor*, double rate, const char* path, const LV2_Feature* const*) {
     try {
         if (!(rate > 2000)) return nullptr;
-        std::unique_ptr<Pedal> pedal(new Pedal(rate));
+        std::unique_ptr<Instance> pedal(new Instance(rate));
         std::ifstream file(std::string(path) + "/b3k_model.json");
         if (!file) return nullptr;
-        pedal->model.load_json(nlohmann::json::parse(file));
+        const auto weights = nlohmann::json::parse(file);
+        pedal->left.model.load_json(weights);
+#if PUNKXROS_STEREO
+        pedal->right.model.load_json(weights);
+#endif
         return pedal.release();
     } catch (...) { return nullptr; }
 }
 void connect(LV2_Handle h, uint32_t port, void* data) {
-    if (port < Count) static_cast<Pedal*>(h)->port[port] = static_cast<float*>(data);
+    auto& p = *static_cast<Instance*>(h);
+    auto* buffer = static_cast<float*>(data);
+    if (port < Count) p.left.port[port] = buffer;
+#if PUNKXROS_STEREO
+    if (port == Count) p.right.port[Input] = buffer;
+    if (port == Count + 1) p.right.port[Output] = buffer;
+    if (port >= Drive && port < Count) p.right.port[port] = buffer;
+#endif
 }
-void activate(LV2_Handle h) {
-    auto& p = *static_cast<Pedal*>(h);
+void reset(Pedal& p) {
     p.model.reset();
     p.model.previousDrive = 0.5f;
     p.low = {}; p.high = {}; p.mid = {}; p.envelope = 0;
 }
-void run(LV2_Handle h, uint32_t n) { static_cast<Pedal*>(h)->process(n); }
-void cleanup(LV2_Handle h) { delete static_cast<Pedal*>(h); }
+void activate(LV2_Handle h) {
+    auto& p = *static_cast<Instance*>(h);
+    reset(p.left);
+#if PUNKXROS_STEREO
+    reset(p.right);
+#endif
+}
+void run(LV2_Handle h, uint32_t n) {
+    auto& p = *static_cast<Instance*>(h);
+#if PUNKXROS_STEREO
+    // A host can reuse either input buffer for either output.
+    if (p.left.port[Output] == p.right.port[Input]) {
+        if (p.right.port[Output] == p.left.port[Input]) {
+            std::swap(p.left.port[Output], p.right.port[Output]);
+            p.left.process(n);
+            p.right.process(n);
+            std::swap_ranges(p.left.port[Output], p.left.port[Output] + n, p.right.port[Output]);
+            std::swap(p.left.port[Output], p.right.port[Output]);
+        } else {
+            p.right.process(n);
+            p.left.process(n);
+        }
+        return;
+    }
+#endif
+    p.left.process(n);
+#if PUNKXROS_STEREO
+    p.right.process(n);
+#endif
+}
+void cleanup(LV2_Handle h) { delete static_cast<Instance*>(h); }
 const LV2_Descriptor descriptor = {
-    "urn:punkxros:lv2:b3k-mono", instantiate, connect, activate, run, nullptr, cleanup, nullptr
+#if PUNKXROS_STEREO
+    "urn:punkxros:lv2:b3k-stereo",
+#else
+    "urn:punkxros:lv2:b3k-mono",
+#endif
+    instantiate, connect, activate, run, nullptr, cleanup, nullptr
 };
 }
 LV2_SYMBOL_EXPORT const LV2_Descriptor* lv2_descriptor(uint32_t index) {

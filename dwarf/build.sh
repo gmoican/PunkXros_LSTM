@@ -2,19 +2,38 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 dest=${1:-Builds/dwarf}
-bundle="$dest/PunkXros.lv2"
+edition=${2:-mono}
+platform=${3:-dwarf}
+case "$edition" in
+    mono) suffix=; stereo=0; metadata=dwarf/punkxros.ttl ;;
+    stereo) suffix=-ST; stereo=1; metadata=dwarf/punkxros-st.ttl ;;
+    *) echo "Expected mono or stereo" >&2; exit 2 ;;
+esac
+case "$platform" in
+    dwarf) compiler=${CXX:-aarch64-linux-gnu-g++}; flags=(-mcpu=cortex-a35); target=Dwarf ;;
+    desktop) compiler=${CXX:-g++}; flags=(); target=Desktop ;;
+    *) echo "Expected dwarf or desktop" >&2; exit 2 ;;
+esac
+name="PunkXros$suffix"
+bundle="$dest/$name.lv2"
 mkdir -p "$bundle/modgui"
 rt=modules/RTNeural
-"${CXX:-aarch64-linux-gnu-g++}" -std=c++14 -O3 -mcpu=cortex-a35 -fPIC -shared \
+"$compiler" -std=c++14 -O3 "${flags[@]}" -fPIC -shared \
     -fvisibility=hidden -static-libstdc++ -static-libgcc -Wl,--exclude-libs,ALL -Wl,--no-undefined \
+    -DPUNKXROS_STEREO="$stereo" \
     -DRTNEURAL_NAMESPACE=RTNeural -DRTNEURAL_USE_EIGEN=1 -DRTNEURAL_DEFAULT_ALIGNMENT=16 \
     -I"$rt" -I"$rt/modules/Eigen" -I"$rt/modules/json" -Isource \
     -IJUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2 \
     dwarf/plugin.cpp source/RTNeuralLSTM.cpp -o "$bundle/punkxros.so"
-cp dwarf/*.ttl assets/models/b3k_model.json LICENSE "$bundle/"
+for file in manifest modgui; do
+    sed -e "s/b3k-mono/b3k-$edition/g" -e "s/\"Punk Xros\"/\"Punk Xros$suffix\"/g" \
+        "dwarf/$file.ttl" > "$bundle/$file.ttl"
+done
+cp "$metadata" "$bundle/punkxros.ttl"
+cp assets/models/b3k_model.json LICENSE "$bundle/"
 cp -r dwarf/modgui/. "$bundle/modgui/"
 cp assets/gui/{background,lightOff}.png "$bundle/modgui/"
 cp docs/images/Xros.png "$bundle/modgui/screenshot.png"
 cp "$rt/LICENSE" "$bundle/LICENSE-RTNeural"
 cp -r dwarf/licenses "$bundle/"
-tar -C "$dest" -czf "$dest/PunkXros-Dwarf.lv2.tar.gz" PunkXros.lv2
+tar -C "$dest" -czf "$dest/$name-$target.lv2.tar.gz" "$name.lv2"

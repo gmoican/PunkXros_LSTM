@@ -8,6 +8,18 @@
     <div class="mod-knob-image px-highpass" mod-role="input-control-port" mod-port-symbol="highpass" title="High Pass"></div>
     <div class="mod-footswitch" mod-role="bypass" title="Bypass"></div>
     <div class="mod-light on" mod-role="bypass-light"></div>
-    <div class="mod-pedal-input"><div class="mod-input mod-input-disconnected" mod-role="input-audio-port" mod-port-symbol="in"><div class="mod-pedal-input-image"></div></div></div>
-    <div class="mod-pedal-output"><div class="mod-output mod-output-disconnected" mod-role="output-audio-port" mod-port-symbol="out"><div class="mod-pedal-output-image"></div></div></div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
 </div>
