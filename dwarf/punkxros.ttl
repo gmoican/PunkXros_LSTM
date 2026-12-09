@@ -1,0 +1,19 @@
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+<urn:punkxros:lv2:b3k-mono> a lv2:Plugin, lv2:DistortionPlugin ;
+    doap:name "Octo Xros" ; mod:brand "punkarra4" ; mod:label "Octo Xros" ;
+    lv2:minorVersion 0 ; lv2:microVersion 6 ;
+    lv2:port [ a lv2:AudioPort, lv2:InputPort ; lv2:index 0 ; lv2:symbol "in" ; lv2:name "Input" ],
+    [ a lv2:AudioPort, lv2:OutputPort ; lv2:index 1 ; lv2:symbol "out" ; lv2:name "Output" ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 2 ; lv2:symbol "drive" ; lv2:name "Drive" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0.5 ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 3 ; lv2:symbol "level" ; lv2:name "Level" ; lv2:minimum -18 ; lv2:maximum 18 ; lv2:default 0 ; units:unit units:db ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 4 ; lv2:symbol "mix" ; lv2:name "Mix" ; lv2:minimum 0 ; lv2:maximum 100 ; lv2:default 50 ; units:unit units:pc ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 5 ; lv2:symbol "mids" ; lv2:name "Mids" ; lv2:minimum -10 ; lv2:maximum 10 ; lv2:default 0 ; units:unit units:db ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 6 ; lv2:symbol "lowpass" ; lv2:name "Low Pass" ; lv2:minimum 50 ; lv2:maximum 500 ; lv2:default 275 ; units:unit units:hz ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 7 ; lv2:symbol "highpass" ; lv2:name "High Pass" ; lv2:minimum 100 ; lv2:maximum 1000 ; lv2:default 550 ; units:unit units:hz ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 8 ; lv2:symbol "enabled" ; lv2:name "On/Off" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 1 ; lv2:designation lv2:enabled ; lv2:portProperty lv2:toggled ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 9 ; lv2:symbol "squash" ; lv2:name "Squash" ; lv2:minimum 0 ; lv2:maximum 100 ; lv2:default 0 ; units:unit units:pc ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 10 ; lv2:symbol "peak" ; lv2:name "Peak" ; lv2:minimum 0 ; lv2:maximum 100 ; lv2:default 50 ; units:unit units:pc ],
+    [ a lv2:ControlPort, lv2:InputPort ; lv2:index 11 ; lv2:symbol "makeup" ; lv2:name "Makeup" ; lv2:minimum -36 ; lv2:maximum 36 ; lv2:default 0 ; units:unit units:db ] .

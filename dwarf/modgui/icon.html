@@ -1,0 +1,32 @@
+<div class="mod-pedal punkxros{{{cns}}}">
+    <div class="px-name">{{effect.name}}</div>
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+    <div class="mod-knob-image px-drive" mod-role="input-control-port" mod-port-symbol="drive" title="Drive"></div>
+    <div class="mod-knob-image px-level" mod-role="input-control-port" mod-port-symbol="level" title="Level"></div>
+    <div class="mod-knob-image px-mix" mod-role="input-control-port" mod-port-symbol="mix" title="Mix"></div>
+    <div class="mod-knob-image px-mids" mod-role="input-control-port" mod-port-symbol="mids" title="Mids"></div>
+    <div class="mod-knob-image px-lowpass" mod-role="input-control-port" mod-port-symbol="lowpass" title="Low Pass"></div>
+    <div class="mod-knob-image px-highpass" mod-role="input-control-port" mod-port-symbol="highpass" title="High Pass"></div>
+    <div class="mod-knob-image px-peak" mod-role="input-control-port" mod-port-symbol="peak" title="Peak"></div>
+    <span class="px-peak-label">Peak</span>
+    <div class="mod-knob-image px-squash" mod-role="input-control-port" mod-port-symbol="squash" title="Squash"></div>
+    <span class="px-squash-label">Squash</span>
+    <div class="mod-knob-image px-makeup" mod-role="input-control-port" mod-port-symbol="makeup" title="Makeup"></div>
+    <span class="px-makeup-label">Makeup</span>
+    <div class="mod-footswitch" mod-role="bypass" title="Bypass"></div>
+    <div class="mod-light on" mod-role="bypass-light"></div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

@@ -43,6 +43,10 @@ private:
     juce::Slider hiPassKnob;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> hiPassKnobAttachment;
     
+    juce::Slider peakSlider, makeupSlider;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> peakAttachment, makeupAttachment;
+    juce::Slider squashSlider;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> squashAttachment;
     juce::ToggleButton onToggle;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> onToggleAttachment;
     

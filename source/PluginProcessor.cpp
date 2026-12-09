@@ -98,6 +98,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout PunkXrosProcessor::createPar
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("LOPASS", 0), "LowPass frequency", juce::NormalisableRange<float>(50.0f, 500.0f, 0.1f), DEFAULT_LOPASS, "Hz"));
     params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("HIPASS", 0), "HighPass frequency", juce::NormalisableRange<float>(100.0f, 1000.0f, 0.1f), DEFAULT_HIPASS, "Hz"));
         
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("SQUASH", 1), "Squash", juce::NormalisableRange<float>(0.f, 100.f, 0.1f), 0.f, "%"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("PEAK", 1), "Peak", juce::NormalisableRange<float>(0.f, 100.f, 0.1f), 50.f, "%"));
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("MAKEUP", 1), "Makeup", juce::NormalisableRange<float>(-36.f, 36.f, 0.1f), 0.f, "dB"));
     return { params.begin(), params.end() };
 }
 
@@ -117,8 +120,7 @@ void PunkXrosProcessor::updateLevel()
 void PunkXrosProcessor::updateDrive()
 {
     driveGain = state.getRawParameterValue("DRIVE")->load();
-    compGain = juce::Decibels::decibelsToGain( juce::jmap(driveGain, 0.f, 30.f) );
-    compensationGain = juce::Decibels::decibelsToGain( juce::jmap(driveGain, 0.f, -12.f) );
+
 }
 
 void PunkXrosProcessor::updateMix()
@@ -189,6 +191,7 @@ void PunkXrosProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
     // COMPRESSION PROCESSING
     xrosLPFilter.prepare(spec);
     
+    for (auto& channel : squash) channel.prepare(sampleRate);
     compressor.prepare(spec);
     compressor.setRatio(4.f);
     compressor.setAttack(30.0f);
@@ -216,6 +219,10 @@ bool PunkXrosProcessor::isBusesLayoutSupported (const BusesLayout& layouts) cons
     juce::ignoreUnused (layouts);
     return true;
   #else
+   #if PUNKXROS_STEREO
+    return layouts.getMainInputChannelSet() == juce::AudioChannelSet::stereo()
+        && layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
+   #else
     // This is the place where you check if the layout is supported.
     // In this template code we only support mono or stereo.
     // Some plugin hosts, such as certain GarageBand versions, will only
@@ -231,6 +238,7 @@ bool PunkXrosProcessor::isBusesLayoutSupported (const BusesLayout& layouts) cons
    #endif
 
     return true;
+   #endif
   #endif
 }
 #endif
@@ -277,15 +285,21 @@ void PunkXrosProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Mi
         
         mixer.pushDrySamples(compBlock);
         
-        compressedBuffer.applyGain(compGain);
+        const float peak = state.getRawParameterValue("PEAK")->load();
+        compressor.setThreshold(-0.48f * peak);
         compressor.process(juce::dsp::ProcessContextReplacing<float>(compBlock));
-        compressedBuffer.applyGain(compensationGain);
+        mixer.setWetMixProportion(peak > 0.f ? 0.9f : 0.f);
         
         mixer.mixWetSamples(compBlock);
+        const float amount = state.getRawParameterValue("SQUASH")->load();
+        for (int ch = 0; ch < compressedBuffer.getNumChannels(); ++ch) {
+            squash[ch].setAmount(amount);
+            squash[ch].process(compressedBuffer.getWritePointer(ch), compressedBuffer.getNumSamples());
+        }
         
         //================== SUM PARALLEL BUFFERS =====================================
         distortedBuffer.applyGain(driveMixGain);
-        compressedBuffer.applyGain(compMixGain);
+        compressedBuffer.applyGain(compMixGain * juce::Decibels::decibelsToGain(state.getRawParameterValue("MAKEUP")->load()));
         
         buffer.makeCopyOf(distortedBuffer);
         for (auto i = 0; i < buffer.getNumChannels(); ++i)
@@ -314,19 +328,26 @@ juce::AudioProcessorEditor* PunkXrosProcessor::createEditor()
 //==============================================================================
 void PunkXrosProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
-    // You should use this method to store your parameters in the memory block.
-    // You could do that either as raw data, or use the XML or ValueTree classes
-    // as intermediaries to make it easy to save and load complex data.
-    
-    juce::ignoreUnused(destData);
+    if (auto xml = state.copyState().createXml())
+        copyXmlToBinary(*xml, destData);
 }
 
 void PunkXrosProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
-    // You should use this method to restore your parameters from this memory block,
-    // whose contents will have been created by the getStateInformation() call.
-    
-    juce::ignoreUnused(data, sizeInBytes);
+    if (auto xml = getXmlFromBinary(data, sizeInBytes))
+        if (xml->hasTagName(state.state.getType().toString()))
+        {
+            auto saved = juce::ValueTree::fromXml(*xml);
+            if (!saved.getChildWithProperty("id", "PEAK").isValid())
+            {
+                const auto drive = float(saved.getChildWithProperty("id", "DRIVE").getProperty("value", DEFAULT_DRIVE));
+                const auto squashAmount = float(saved.getChildWithProperty("id", "SQUASH").getProperty("value", 0.f)) / 100.f;
+                const auto oldSquashMakeup = 18.f * squashAmount * (1.f - 1.f / (1.f + 11.f * squashAmount));
+                saved.appendChild(juce::ValueTree("PARAM", {{"id", "PEAK"}, {"value", (18.f + 30.f * drive) / 0.48f}}), nullptr);
+                saved.appendChild(juce::ValueTree("PARAM", {{"id", "MAKEUP"}, {"value", 18.f * drive + oldSquashMakeup}}), nullptr);
+            }
+            state.replaceState(saved);
+        }
 }
 
 //==============================================================================

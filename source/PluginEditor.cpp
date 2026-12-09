@@ -26,7 +26,17 @@ PunkXrosEditor::PunkXrosEditor (PunkXrosProcessor& p)
         
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
-    setSize (180, 320);
+    auto addControl = [this](juce::Slider& slider, auto& attachment, const char* id, const char* suffix) {
+        slider.setSliderStyle(juce::Slider::LinearHorizontal);
+        slider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 62, 18);
+        slider.setTextValueSuffix(suffix);
+        attachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(audioProcessor.state, id, slider);
+        addAndMakeVisible(slider);
+    };
+    addControl(peakSlider, peakAttachment, "PEAK", " %");
+    addControl(squashSlider, squashAttachment, "SQUASH", " %");
+    addControl(makeupSlider, makeupAttachment, "MAKEUP", " dB");
+    setSize(180, 458);
 }
 
 PunkXrosEditor::~PunkXrosEditor()
@@ -36,8 +46,19 @@ PunkXrosEditor::~PunkXrosEditor()
 //==============================================================================
 void PunkXrosEditor::paint (juce::Graphics& g)
 {
-    g.drawImageWithin(background, 0, 0, getWidth(), getHeight(), juce::RectanglePlacement::stretchToFit);
+    g.fillAll(juce::Colour(0xff242424));
+    g.setColour(juce::Colours::white);
+    g.drawText("Peak", 8, 320, 164, 20, juce::Justification::centredLeft);
+    g.drawText("Squash", 8, 365, 164, 20, juce::Justification::centredLeft);
+    g.drawText("Makeup", 8, 410, 164, 20, juce::Justification::centredLeft);
+    g.drawImageWithin(background, 0, 0, getWidth(), 320, juce::RectanglePlacement::stretchToFit);
         
+    g.setColour(juce::Colour(0xff303030));
+    g.fillRoundedRectangle(8.f, 199.f, 164.f, 28.f, 4.f);
+    g.setColour(juce::Colour(0xfff5e4d7));
+    g.setFont(22.f);
+    g.drawText(JucePlugin_Name, 8, 199, 164, 28, juce::Justification::centred);
+
     // =========== On/Off state ====================
     if (!onToggle.getToggleState()) {
         juce::AffineTransform t;
@@ -65,6 +86,9 @@ void PunkXrosEditor::paint (juce::Graphics& g)
 
 void PunkXrosEditor::resized()
 {
+    peakSlider.setBounds(4, 341, 172, 23);
+    squashSlider.setBounds(4, 386, 172, 23);
+    makeupSlider.setBounds(4, 431, 172, 23);
     // Upper row
     driveKnob.setBounds(24, 23, 46, 46);
     levelKnob.setBounds(113, 23, 46, 46);
