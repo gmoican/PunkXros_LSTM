@@ -5,7 +5,7 @@
 @prefix mod: <http://moddevices.com/ns/mod#> .
 <urn:punkxros:lv2:b3k-stereo> a lv2:Plugin, lv2:DistortionPlugin ;
     doap:name "Octo Xros-ST" ; mod:brand "punkarra4" ; mod:label "Octo Xros-ST" ;
-    lv2:minorVersion 0 ; lv2:microVersion 4 ;
+    lv2:minorVersion 0 ; lv2:microVersion 6 ;
     pg:mainInput <urn:punkxros:lv2:stereo-in> ; pg:mainOutput <urn:punkxros:lv2:stereo-out> ;
     lv2:port [ a lv2:AudioPort, lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "Input L" ; pg:group <urn:punkxros:lv2:stereo-in> ; lv2:designation pg:left ],
     [ a lv2:AudioPort, lv2:OutputPort ; lv2:index 1 ; lv2:symbol "out_l" ; lv2:name "Output L" ; pg:group <urn:punkxros:lv2:stereo-out> ; lv2:designation pg:left ],

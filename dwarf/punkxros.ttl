@@ -4,7 +4,7 @@
 @prefix mod: <http://moddevices.com/ns/mod#> .
 <urn:punkxros:lv2:b3k-mono> a lv2:Plugin, lv2:DistortionPlugin ;
     doap:name "Octo Xros" ; mod:brand "punkarra4" ; mod:label "Octo Xros" ;
-    lv2:minorVersion 0 ; lv2:microVersion 4 ;
+    lv2:minorVersion 0 ; lv2:microVersion 6 ;
     lv2:port [ a lv2:AudioPort, lv2:InputPort ; lv2:index 0 ; lv2:symbol "in" ; lv2:name "Input" ],
     [ a lv2:AudioPort, lv2:OutputPort ; lv2:index 1 ; lv2:symbol "out" ; lv2:name "Output" ],
     [ a lv2:ControlPort, lv2:InputPort ; lv2:index 2 ; lv2:symbol "drive" ; lv2:name "Drive" ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:default 0.5 ],

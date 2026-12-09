@@ -19,6 +19,9 @@ Vec2d transpose(const Vec2d& x)
 
 void RT_LSTM::load_json(const nlohmann::json& weights_json)
 {
+#if defined(OCTOXROS_DWARF_NEON)
+    model.load(weights_json);
+#else
     auto& lstm = model.get<0>();
     auto& dense = model.get<1>();
 
@@ -39,6 +42,7 @@ void RT_LSTM::load_json(const nlohmann::json& weights_json)
 
     std::vector<float> dense_bias = weights_json["/state_dict/lin.bias"_json_pointer];
     dense.setBias(dense_bias.data());
+#endif
 }
 
 void RT_LSTM::reset()

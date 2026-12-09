@@ -15,6 +15,8 @@ CXX=/path/to/toolchain/bin/aarch64-linux-g++ ./dwarf/build.sh
 
 The output is `Builds/dwarf/OctoXros-Dwarf.lv2.tar.gz`. The plugin loads its bundled JSON weights during instantiation. The audio callback uses fixed storage and the bundle provides its own knob artwork.
 
+Dwarf builds use the fixed-size AArch64 NEON kernel for the B3K model. Set `OCTOXROS_KERNEL=eigen` for the reference build. See the [on-device comparison](bench/README.md) for reproduction steps.
+
 ## Stereo edition for Dwarf and MOD Desktop
 
 **Octo Xros-ST** has two audio inputs and outputs, a separate B3K model, filters and compressor envelope for each channel, and one shared set of controls. Connect the upper jacks for left and the lower jacks for right. Its LV2 URI is `urn:punkxros:lv2:b3k-stereo`.

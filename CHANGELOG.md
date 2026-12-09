@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Accelerated B3K inference on the MOD Dwarf with a fixed-size NEON matrix kernel in both LV2 editions.
+
 - Renamed Punk Xros and Punk Xros-ST to Octo Xros and Octo Xros-ST. The VST3 class IDs, LV2 URIs and installed bundle paths are preserved for saved projects.
 
 - Separated Peak from Drive and replaced automatic compensation with a shared low-band Makeup control. Existing pedalboards may need level adjustment.

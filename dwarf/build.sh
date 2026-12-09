@@ -10,9 +10,14 @@ case "$edition" in
     *) echo "Expected mono or stereo" >&2; exit 2 ;;
 esac
 case "$platform" in
-    dwarf) compiler=${CXX:-aarch64-linux-gnu-g++}; flags=(-mcpu=cortex-a35); target=Dwarf ;;
-    desktop) compiler=${CXX:-g++}; flags=(); target=Desktop ;;
+    dwarf) compiler=${CXX:-aarch64-linux-gnu-g++}; flags=(-mcpu=cortex-a35); target=Dwarf; default_kernel=neon ;;
+    desktop) compiler=${CXX:-g++}; flags=(); target=Desktop; default_kernel=eigen ;;
     *) echo "Expected dwarf or desktop" >&2; exit 2 ;;
+esac
+case "${OCTOXROS_KERNEL:-$default_kernel}:$platform" in
+    eigen:*) ;;
+    neon:dwarf) flags+=(-DOCTOXROS_DWARF_NEON=1) ;;
+    *) echo "Expected eigen, or neon with the dwarf target" >&2; exit 2 ;;
 esac
 name="PunkXros$suffix"
 bundle="$dest/$name.lv2"

@@ -2,6 +2,10 @@
 
 #include <RTNeural/RTNeural.h>
 
+#if defined(OCTOXROS_DWARF_NEON)
+#include "DwarfB3K.h"
+#endif
+
 class RT_LSTM
 {
 public:
@@ -19,9 +23,13 @@ public:
     bool changedValue = false;
 
 private:
+#if defined(OCTOXROS_DWARF_NEON)
+    DwarfB3K model;
+#else
     RTNeural::ModelT<float, 2, 1,
         RTNeural::LSTMLayerT<float, 2, 32>,
         RTNeural::DenseT<float, 32, 1>> model;
+#endif
     
     float inArray alignas(16)[2] = { 0.0, 0.0 };
 };
