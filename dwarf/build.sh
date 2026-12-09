@@ -4,6 +4,10 @@ cd "$(dirname "$0")/.."
 dest=${1:-Builds/dwarf}
 edition=${2:-mono}
 platform=${3:-dwarf}
+if [[ $platform == dwarf && $edition == stereo ]]; then
+    echo "MOD Dwarf supports the mono edition. Select desktop for stereo LV2." >&2
+    exit 2
+fi
 case "$edition" in
     mono) suffix=; stereo=0; metadata=dwarf/punkxros.ttl ;;
     stereo) suffix=-ST; stereo=1; metadata=dwarf/punkxros-st.ttl ;;

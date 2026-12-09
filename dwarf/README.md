@@ -17,18 +17,17 @@ The output is `Builds/dwarf/OctoXros-Dwarf.lv2.tar.gz`. The plugin loads its bun
 
 Dwarf builds use the fixed-size AArch64 NEON kernel for the B3K model. Set `OCTOXROS_KERNEL=eigen` for the reference build. See the [on-device comparison](bench/README.md) for reproduction steps.
 
-## Stereo edition for Dwarf and MOD Desktop
+## Stereo edition for MOD Desktop
 
 **Octo Xros-ST** has two audio inputs and outputs, a separate B3K model, filters and compressor envelope for each channel, and one shared set of controls. Connect the upper jacks for left and the lower jacks for right. Its LV2 URI is `urn:punkxros:lv2:b3k-stereo`.
 
 ```sh
-CXX=/path/to/toolchain/bin/aarch64-linux-g++ ./dwarf/build.sh Builds/dwarf stereo dwarf
 ./dwarf/build.sh Builds/mod-desktop stereo desktop
 mkdir -p "$HOME/Documents/MOD Desktop/lv2"
 cp -R Builds/mod-desktop/PunkXros-ST.lv2 "$HOME/Documents/MOD Desktop/lv2/"
 ```
 
-The Dwarf installer below also accepts `Builds/dwarf/OctoXros-ST-Dwarf.lv2.tar.gz`. Reopen MOD Desktop after installing the native bundle.
+Reopen MOD Desktop after installing the native bundle.
 
 ## Install on a connected Dwarf
 
@@ -42,6 +41,6 @@ Open the Dwarf pedalboard, refresh the plugin list and search for **Octo Xros**.
 
 ## Verification
 
-The AArch64 shared library was loaded in QEMU using the cross-toolchain sysroot. At 48 kHz it processed audio in place, passed bypass samples exactly and accepted varying block lengths. With Drive at 0.8 and the other controls at their defaults, its mono render of a one-second test signal differed from the corresponding desktop VST3 channel by about −97 dB RMS relative to the reference. Lilv discovered all nine ports. The six knob filmstrips and the footswitch hit area were checked in Chromium using MOD's widget code. Real-time CPU usage and physical hardware operation still require a Dwarf.
+The AArch64 shared library was loaded in QEMU using the cross-toolchain sysroot. At 48 kHz it processed audio in place, passed bypass samples exactly and accepted varying block lengths. With Drive at 0.8 and the other controls at their defaults, its mono render of a one-second test signal differed from the corresponding desktop VST3 channel by about −97 dB RMS relative to the reference. Lilv discovered all nine ports. The six knob filmstrips and the footswitch hit area were checked in Chromium using MOD's widget code. The optimized mono build was also measured on a physical Dwarf at 48 kHz and 128 frames per block (1.73 ms median CPU time).
 
 [MOD installation documentation](https://wiki.mod.audio/wiki/Understanding_LV2)

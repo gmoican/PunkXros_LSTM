@@ -6,7 +6,7 @@ Octo Xros is the Linux and MOD edition of Punk Xros with the optional Squash (Ti
 
 ## Octo Xros-ST
 
-Octo Xros-ST is a stereo edition of the B3K bass effect for Linux VST3, MOD Desktop and MOD Dwarf. It installs alongside Octo Xros. Both channels share the controls. Each channel has its own drive model and low-band compressor sidechain, so a peak on the left reduces gain only on the left.
+Octo Xros-ST is a stereo edition of the B3K bass effect for Linux VST3 and MOD Desktop. MOD Dwarf uses the mono edition. It installs alongside Octo Xros. Both channels share the controls. Each channel has its own drive model and low-band compressor sidechain, so a peak on the left reduces gain only on the left.
 
 For MOD Desktop and Dwarf builds, see the [LV2 installation guide](dwarf/README.md). For release notes, see the [changelog](CHANGELOG.md).
 

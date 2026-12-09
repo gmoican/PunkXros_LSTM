@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Accelerated B3K inference on the MOD Dwarf with a fixed-size NEON matrix kernel in both LV2 editions.
+- Accelerated B3K inference on the MOD Dwarf with a fixed-size NEON matrix kernel. The supported Dwarf edition is mono. The stereo prototype exceeded the audio deadline on hardware. Stereo remains available for MOD Desktop and Linux VST3.
 
 - Renamed Punk Xros and Punk Xros-ST to Octo Xros and Octo Xros-ST. The VST3 class IDs, LV2 URIs and installed bundle paths are preserved for saved projects.
 
