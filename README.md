@@ -17,6 +17,10 @@ This is a simple vst3/au multiband distortion plugin made with [JUCE](https://ju
 - **Mids**: ±12dB at 500Hz applied after the previous processing.
 - **Level**: Output gain.
 
+## MOD Dwarf
+
+See the [mono LV2 build and installation guide](dwarf/README.md) for the MOD Dwarf port with six assignable knobs and an AArch64 NEON implementation of the B3K model.
+
 ## Interesting links
 
 * [Neural Networks for Real-Time Audio](https://medium.com/nerd-for-tech/neural-networks-for-real-time-audio-introduction-ed5d575dc341)
